@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Học tiếng Trung chuẩn 3.0 cùng cô Linh – HSK 1, 2 &amp; 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f7fb;
+  --ink:#0b1f44;
+  --muted:#4c5d7c;
+  --navy:#0c234d;
+  --navy2:#163d82;
+  --gold:#f0b94d;
+  --gold-soft:#fff7e6;
+  --card:#ffffff;
+  --line:#dce4f2;
+  --tint:#e8effa;
+  --ok:#1c8a4f;
+  --ok-bg:#e6f6ee;
+  --bad:#c0392b;
+  --bad-bg:#fdeaea;
+  --shadow:0 10px 30px -12px rgba(12,35,77,.12);
+  --shadow-lg:0 20px 45px -15px rgba(12,35,77,.2);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#091428;
+    --ink:#edf2ff;
+    --muted:#9fb0cf;
+    --navy:#132c5c;
+    --navy2:#7ca6f5;
+    --gold:#f3c25b;
+    --gold-soft:rgba(243,194,91,.12);
+    --card:#102244;
+    --line:#203661;
+    --tint:#152b54;
+    --ok:#4cc38a;
+    --ok-bg:rgba(76,195,138,.14);
+    --bad:#ff8a7a;
+    --bad-bg:rgba(255,138,122,.14);
+    --shadow:0 12px 30px -12px rgba(0,0,0,.45);
+    --shadow-lg:0 24px 48px -16px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+.top{
+  background:linear-gradient(135deg,#091b3c 0%,#0f2a5c 58%,#173d82 100%);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.top::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 82% 24%,rgba(240,185,77,.18),transparent 42%),
+             radial-gradient(circle at 12% 85%,rgba(122,165,240,.14),transparent 45%);
+  pointer-events:none;
+}
+.nav-bar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(11,28,60,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+  color:#fff;
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  gap:16px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  font-weight:800;
+  font-size:1.08rem;
+}
+.brand-badge{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:var(--gold);
+  color:#0b1f44;
+  font-family:"Noto Serif SC",serif;
+  font-size:1.1rem;
+  font-weight:700;
+}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap;align-items:center;font-size:.94rem}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.86);font-weight:500}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  padding:8px 15px;
+  border-radius:8px;
+  background:rgba(240,185,77,.16);
+  border:1px solid rgba(240,185,77,.45);
+  color:var(--gold)!important;
+  font-weight:700!important;
+}
+.voice-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  align-items:center;
+  padding:8px 0 10px;
+  border-top:1px solid rgba(255,255,255,.08);
+  font-size:.84rem;
+  color:rgba(255,255,255,.8);
+}
+.voice-bar label{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.voice-bar select{
+  font:inherit;
+  font-size:.84rem;
+  max-width:230px;
+  padding:4px 8px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08);
+  color:#fff;
+}
+.voice-bar select option{color:#0b1f44}
+.rate{display:inline-flex;gap:6px;flex-wrap:wrap}
+.rate button{
+  font:inherit;
+  font-size:.8rem;
+  font-weight:600;
+  padding:4px 11px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.3);
+  background:transparent;
+  color:#fff;
+  cursor:pointer;
+}
+.rate button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0b1f44}
+
+.hero{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.25fr .95fr;
+  gap:44px;
+  align-items:center;
+  padding:56px 0 76px;
+}
+.hero > *{min-width:0}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(240,185,77,.15);
+  border:1px solid rgba(240,185,77,.35);
+  color:#ffd67d;
+  font-size:.84rem;
+  font-weight:600;
+  margin-bottom:16px;
+}
+h1{
+  font-size:clamp(2.25rem,5.4vw,3.65rem);
+  line-height:1.12;
+  margin:0 0 18px;
+  font-weight:800;
+  letter-spacing:-.025em;
+}
+.hero p{font-size:1.08rem;color:rgba(255,255,255,.88);max-width:48ch;margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 24px;
+  border-radius:11px;
+  font-weight:700;
+  font-size:.98rem;
+  font-family:inherit;
+  text-decoration:none;
+  background:var(--gold);
+  color:#0b1f44;
+  border:0;
+  cursor:pointer;
+  box-shadow:0 8px 20px -6px rgba(240,185,77,.55);
+}
+.btn.alt{
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,.35);
+  box-shadow:none;
+}
+.btn.sm{padding:8px 16px;font-size:.88rem;border-radius:9px}
+.btn.line{
+  background:var(--card);
+  color:var(--navy2);
+  border:1.5px solid var(--navy2);
+  box-shadow:none;
+}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:34px;
+  padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.stat-box strong{display:block;font-size:1.3rem;font-weight:800;color:var(--gold)}
+.stat-box span{font-size:.84rem;color:rgba(255,255,255,.78)}
+
+.hero-visual{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:22px;
+  padding:30px 24px;
+  text-align:center;
+  backdrop-filter:blur(8px);
+  box-shadow:var(--shadow-lg);
+}
+.zh{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700}
+.hanzi{font-size:clamp(5.5rem,14vw,8.5rem);line-height:1.05;color:var(--gold)}
+.hanzi-pin{font-size:1.15rem;font-weight:700;color:#fff;margin-top:8px}
+.hanzi-sub{font-size:.92rem;color:rgba(255,255,255,.78);margin-top:4px}
+.sample-pill{
+  margin-top:18px;
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(9,20,40,.45);
+  border:1px solid rgba(255,255,255,.12);
+  font-size:.9rem;
+  color:#eaf0ff;
+}
+.sample-pill .btn{margin-top:10px}
+
+section{padding:72px 0}
+.sec-head{margin-bottom:34px}
+h2{font-size:clamp(1.65rem,3.4vw,2.15rem);margin:0 0 8px;color:var(--navy2);font-weight:800}
+.sub{color:var(--muted);margin:0;max-width:62ch;font-size:1rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+.card h3{margin:0 0 8px;font-size:1.15rem;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.benefit .n{
+  display:inline-grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:var(--gold-soft);
+  border:1px solid rgba(240,185,77,.45);
+  color:var(--navy2);
+  font-weight:800;
+  font-size:1.05rem;
+  margin-bottom:4px;
+}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:16px;counter-reset:s}
+.steps li{
+  counter-increment:s;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:5px solid var(--navy2);
+  border-radius:14px;
+  padding:20px 24px;
+  box-shadow:var(--shadow);
+}
+.steps b{display:block;font-size:1.1rem;color:var(--ink);margin-bottom:6px}
+.steps b::before{content:"Giai đoạn " counter(s) ": ";color:var(--navy2);font-weight:800}
+.steps span{color:var(--muted);font-size:.96rem}
+
+.learn{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{
+  font:inherit;
+  font-size:.9rem;
+  font-weight:600;
+  padding:7px 16px;
+  border-radius:999px;
+  border:1.5px solid var(--navy2);
+  background:var(--card);
+  color:var(--navy2);
+  cursor:pointer;
+}
+.chips button[aria-pressed="true"]{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+:root[data-theme="dark"] .chips button[aria-pressed="true"]{color:#0b1f44}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chips button[aria-pressed="true"]{color:#0b1f44}}
+.search-box input{
+  font:inherit;
+  font-size:.92rem;
+  padding:8px 14px;
+  border-radius:10px;
+  border:1.5px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  min-width:210px;
+  max-width:100%;
+}
+
+.try-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:46px}
+.try{
+  font:inherit;
+  text-align:center;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px 14px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  color:var(--ink);
+}
+.try:hover{border-color:var(--gold)}
+.try .zh{display:block;font-size:2.2rem;line-height:1.2}
+.try .p{display:block;color:var(--navy2);font-weight:700}
+.try .v{display:block;color:var(--muted);font-size:.9rem}
+.try .ic{display:inline-block;margin-top:6px;font-size:.8rem;font-weight:700;color:var(--navy2)}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  margin-top:18px;
+  min-width:0;
+}
+.note{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+.group-title{font-weight:800;color:var(--navy2);margin:18px 0 4px}
+.group-title:first-child{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:10px}
+.tile{
+  font:inherit;
+  text-align:center;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 6px;
+  cursor:pointer;
+  color:var(--ink);
+}
+.tile:hover{background:var(--gold-soft);border-color:var(--gold)}
+.tile strong{display:block;font-size:1.5rem;color:var(--navy2);line-height:1.2}
+.tile .zh{display:block;font-size:1.15rem}
+.tile small{display:block;color:var(--muted);font-size:.8rem}
+
+.tone-chart{width:100%;max-width:560px;height:auto;display:block;margin:6px auto 14px}
+.tone-chart .grid-l{stroke:var(--line);stroke-width:1}
+.tone-chart .lv{fill:var(--muted);font-size:13px;font-family:inherit}
+.tone-chart .curve{fill:none;stroke:var(--navy2);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tone-chart .dot{fill:var(--gold)}
+.tone-chart .lab{fill:var(--ink);font-size:14px;font-weight:700;font-family:inherit;text-anchor:middle}
+.tone-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.tone-set{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tone-set h4{margin:0 0 8px;font-size:1rem;color:var(--navy2)}
+.tone-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tone-row button{
+  font:inherit;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:6px 2px;
+  cursor:pointer;
+  color:var(--ink);
+}
+.tone-row button:hover{border-color:var(--gold);background:var(--gold-soft)}
+.tone-row .zh{display:block;font-size:1.4rem;line-height:1.2}
+.tone-row small{display:block;color:var(--navy2);font-weight:700;font-size:.8rem}
+
+.q-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.q-prompt{font-weight:700;margin:0 0 12px}
+.q-big{font-size:3.2rem;line-height:1.2;color:var(--navy2);margin:4px 0 10px}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.opt{
+  font:inherit;
+  text-align:left;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1.5px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  cursor:pointer;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.opt:hover:not(:disabled){border-color:var(--navy2)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q-fb{min-height:1.6em;font-weight:600;margin:0 0 10px}
+.q-fb.ok{color:var(--ok)}
+.q-fb.bad{color:var(--bad)}
+.q-result{text-align:center;padding:18px 0}
+.q-result strong{display:block;font-size:2.4rem;color:var(--navy2)}
+
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.w{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px 18px 44px;
+  position:relative;
+  box-shadow:var(--shadow);
+}
+.w.done{border-color:var(--ok)}
+.w .tag{
+  display:inline-block;
+  font-size:.75rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:999px;
+  background:var(--tint);
+  color:var(--navy2);
+  margin-bottom:8px;
+}
+.w .h{font-size:2rem;line-height:1.25;margin-bottom:2px}
+.w .p{color:var(--navy2);font-weight:700;font-size:.98rem}
+.w .v{color:var(--muted);font-size:.94rem;margin-top:2px}
+.w button{
+  position:absolute;
+  top:12px;
+  right:12px;
+  font:inherit;
+  font-size:.8rem;
+  font-weight:700;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--navy2);
+  border-radius:8px;
+  padding:4px 10px;
+  cursor:pointer;
+}
+.w button:hover{background:var(--gold);color:#0b1f44;border-color:var(--gold)}
+.w .k{top:auto;bottom:10px;right:auto;left:14px}
+.w.done .k{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.w .x{top:auto;bottom:12px;background:none;border:0;color:var(--muted);text-decoration:underline;padding:2px 6px}
+.empty-msg{
+  grid-column:1/-1;
+  text-align:center;
+  padding:28px;
+  background:var(--card);
+  border-radius:14px;
+  border:1px dashed var(--line);
+  color:var(--muted);
+}
+.vstats{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 18px}
+.vstats label{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;color:var(--muted);cursor:pointer}
+.bar{flex:1 1 200px;height:8px;background:var(--line);border-radius:999px;overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+
+.fc-wrap{perspective:1100px;max-width:480px;margin:0 auto}
+.fc{position:relative;height:270px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc > div{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border-radius:20px;
+  display:grid;
+  place-content:center;
+  text-align:center;
+  padding:20px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);
+}
+.fc .front .zh{font-size:5rem;line-height:1.15;color:var(--navy2)}
+.fc .front small{color:var(--muted)}
+.fc .back{transform:rotateY(180deg);background:#0c234d;color:#fff;border-color:#163d82}
+.fc .back .p{font-size:1.6rem;font-weight:800;color:var(--gold)}
+.fc .back .v{font-size:1.2rem;margin-top:6px}
+.fc .back small{color:rgba(255,255,255,.7);margin-top:8px;display:block}
+.fc-ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.fc-info{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:12px}
+
+.admin{
+  margin-top:32px;
+  background:var(--card);
+  border:2px dashed var(--navy2);
+  border-radius:16px;
+  padding:22px;
+}
+.admin h3{margin:0 0 10px}
+.admin input,.admin textarea{
+  width:100%;
+  font:inherit;
+  padding:9px 12px;
+  margin:0 0 8px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+}
+.admin .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.admin .btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+.admin .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 20px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+summary{cursor:pointer;font-weight:700;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;font-weight:700;color:var(--navy2)}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--muted);font-size:.96rem}
+
+.cta{
+  background:linear-gradient(135deg,#091b3c 0%,#0f2a5c 60%,#18418a 100%);
+  color:#fff;
+  border-radius:22px;
+  padding:48px 28px;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta h2{color:#fff;margin-bottom:10px}
+.cta p{color:rgba(255,255,255,.88);max-width:52ch;margin:0 auto 24px}
+.contact-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.contact-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:10px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  text-decoration:none;
+  font-size:.94rem;
+  font-weight:600;
+}
+
+footer{
+  background:#091836;
+  color:rgba(255,255,255,.8);
+  padding:28px 0;
+  text-align:center;
+  font-size:.9rem;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));
+}
+.hidden{display:none!important}
+
+@media (max-width:780px){
+  .hero{grid-template-columns:1fr;padding:40px 0 56px;gap:32px}
+  .nav-links{gap:12px;font-size:.86rem}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:10px}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fc,.bar i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <div class="wrap">
+    <nav aria-label="Menu chính">
+      <a class="brand" href="#">
+        <span class="brand-badge">汉</span>
+        <span>Cô Linh · Tiếng Trung</span>
+      </a>
+      <div class="nav-links">
+        <a href="#pinyin">Phòng luyện Pinyin</a>
+        <a href="#tu-vung">Từ vựng HSK 1</a>
+        <a href="#lo-trinh">Lộ trình HSK 1–3</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+        <a class="nav-cta" href="#lien-he">Đăng ký học thử</a>
+      </div>
+    </nav>
+    <div class="voice-bar" id="voicebar">
+      <label>Giọng đọc:
+        <select id="voice" aria-label="Chọn giọng đọc"><option>Mặc định (zh-CN)</option></select>
+      </label>
+      <span class="rate" id="rate" role="group" aria-label="Tốc độ đọc">
+        <button type="button" data-r="0.6" aria-pressed="false">0.6x Chậm</button>
+        <button type="button" data-r="0.85" aria-pressed="true">0.85x Vừa</button>
+        <button type="button" data-r="1" aria-pressed="false">1.0x Chuẩn</button>
+      </span>
+      <span id="novoice" class="hidden">Trình duyệt này chưa hỗ trợ đọc tiếng Trung.</span>
+    </div>
+  </div>
+</div>
+
+<div class="top">
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Chuẩn HSK 3.0 · Sơ cấp từ con số 0 · Pinyin → HSK 1 → HSK 2 → HSK 3</div>
+        <h1>Nói được tiếng Trung từ những buổi đầu tiên</h1>
+        <p>Học tiếng Trung sơ cấp bài bản cùng cô Linh: chuẩn 4 thanh điệu Pinyin, nhớ chữ Hán logic, luyện phản xạ giao tiếp ứng dụng ngay.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#lien-he" data-contact>Đăng ký học thử</a>
+          <a class="btn alt" href="#pinyin">Luyện Pinyin ngay</a>
+          <a class="btn alt" href="#tu-vung">Xem từ vựng HSK 1</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><strong>HSK 1</strong><span><b id="stat-words" style="font-weight:inherit">98</b> từ nền tảng</span></div>
+          <div class="stat-box"><strong>0 → HSK 3</strong><span>Lộ trình rõ ràng</span></div>
+          <div class="stat-box"><strong>1 kèm / nhóm nhỏ</strong><span>Sửa phát âm trực tiếp</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hanzi zh" aria-hidden="true">汉</div>
+        <div class="hanzi-pin">Hànyǔ (汉语)</div>
+        <div class="hanzi-sub">Tiếng Trung sơ cấp · Giao tiếp &amp; HSK 1–3</div>
+        <div class="sample-pill">
+          <span class="zh" style="font-size:1.15rem;color:#ffd67d">你好，我们一起学汉语吧！</span><br>
+          <span style="font-size:.84rem;color:#c7d5f2">nǐ hǎo, wǒmen yìqǐ xué hànyǔ ba! · Xin chào, cùng học tiếng Trung nhé!</span><br>
+          <button type="button" class="btn alt sm" id="hero-speak">▶ Nghe cô đọc mẫu</button>
+        </div>
+      </div>
+    </header>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="vi-sao">
+    <div class="sec-head">
+      <h2>Vì sao học cùng cô Linh?</h2>
+      <p class="sub">Thiết kế riêng cho người mới bắt đầu hoặc từng học nhưng mất gốc, ngại nói và phát âm chưa chuẩn.</p>
+    </div>
+    <div class="grid">
+      <article class="card benefit">
+        <div class="n">01</div>
+        <h3>Phát âm chuẩn ngay từ đầu</h3>
+        <p>Rèn kỹ Pinyin, 4 thanh điệu và quy tắc biến điệu để tránh sai thanh ngay từ gốc.</p>
+      </article>
+      <article class="card benefit">
+        <div class="n">02</div>
+        <h3>Cô sửa lỗi từng buổi</h3>
+        <p>Luyện nói và đọc mẫu câu thường xuyên, nhận xét trực tiếp cách phát âm và dùng từ.</p>
+      </article>
+      <article class="card benefit">
+        <div class="n">03</div>
+        <h3>Lộ trình HSK 1 đến HSK 3 mạch lạc</h3>
+        <p>Chia chặng rõ từ Pinyin đến HSK 1, HSK 2 và HSK 3, dễ theo dõi tiến độ từng tuần.</p>
+      </article>
+      <article class="card benefit">
+        <div class="n">04</div>
+        <h3>Kho từ vựng ôn tập mọi lúc</h3>
+        <p>Cập nhật từ vựng theo chủ đề kèm nghe phát âm, flashcard và trắc nghiệm ngay trên web để tự ôn bất cứ khi nào.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<section id="pinyin" class="learn">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Phòng luyện Pinyin tương tác</h2>
+      <p class="sub">Bấm vào từng âm tiết để nghe giọng đọc chuẩn, xem 4 thanh điệu trực quan và tự kiểm tra bằng bài trắc nghiệm nghe. Chọn tốc độ "0.6x Chậm" ở thanh trên cùng để nghe rõ hơn.</p>
+    </div>
+
+    <div class="try-grid" id="try"></div>
+
+    <div class="chips" id="pytabs" role="group" aria-label="Chọn phần luyện Pinyin"></div>
+    <div class="panel" id="pybody"></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="lo-trinh">
+    <div class="sec-head">
+      <h2>Lộ trình học HSK 1 – HSK 3 (chuẩn 3.0)</h2>
+      <p class="sub">Chặng HSK 2 kéo dài khoảng 1,5–2 tháng (15–20 buổi), nâng vốn từ lên ~300 từ và giao tiếp đời sống tự nhiên. Sau đó bạn có thể học tiếp lên HSK 3.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <b>Củng cố nền HSK 1 &amp; khởi động (Tuần 1)</b>
+        <span>Ôn nhanh từ vựng, 4 thanh điệu, trật tự câu cơ bản và làm quen cách học cụm từ theo chủ đề (gia đình, thời tiết, công việc, mua sắm).</span>
+      </li>
+      <li>
+        <b>Từ vựng &amp; ngữ pháp trọng tâm (Tuần 2–5)</b>
+        <span>Học ~150 từ mới qua hội thoại tình huống và nắm chắc cấu trúc so sánh (比, 最), thì tiếp diễn/trải nghiệm (正在, ……过, 要……了), bổ ngữ kết quả/mức độ và câu phức (因为……所以……, 虽然……但是……).</span>
+      </li>
+      <li>
+        <b>Luyện phản xạ giao tiếp &amp; giải đề HSK 2 (Tuần 6–8)</b>
+        <span>Luyện nói theo chủ đề, chỉnh ngữ điệu khi đọc đoạn văn ngắn và giải đề mẫu bấm giờ (60 câu Nghe – Đọc trong 55 phút) để chốt kiến thức.</span>
+      </li>
+      <li>
+        <b>Chinh phục HSK 3 chuẩn 3.0</b>
+        <span>Mở rộng vốn từ, luyện đọc hiểu đoạn văn dài hơn và hội thoại tự nhiên, rèn đủ Nghe – Nói – Đọc – Viết. Lịch học và nội dung chi tiết cô Linh tư vấn trực tiếp.</span>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<section id="tu-vung" class="learn">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Kho từ vựng HSK 1 (chuẩn 3.0)</h2>
+      <p class="sub">Lọc theo chủ đề hoặc tìm nhanh từ vựng HSK 1, nghe phát âm, ôn bằng flashcard 3D và làm trắc nghiệm. Từ bạn đánh dấu "Đã thuộc" được lưu ngay trên trình duyệt này.</p>
+    </div>
+    <div class="chips" id="vmodes" role="group" aria-label="Cách học" style="margin-bottom:18px"></div>
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="Chủ đề"></div>
+      <div class="search-box">
+        <input id="search" type="search" placeholder="Tìm chữ Hán, Pinyin, nghĩa..." aria-label="Tìm từ vựng">
+      </div>
+    </div>
+    <div class="vstats">
+      <span id="vprog" role="status"></span>
+      <span class="bar" aria-hidden="true"><i id="vbar"></i></span>
+      <label><input type="checkbox" id="onlynew"> Chỉ hiện từ chưa thuộc</label>
+    </div>
+    <div id="vbody"></div>
+
+    <div class="admin hidden" id="admin">
+      <h3>Quản lý từ vựng (chỉ cô Linh thấy)</h3>
+      <div class="row">
+        <input id="ah" placeholder="Chữ Hán">
+        <input id="ap" placeholder="Pinyin">
+        <input id="av" placeholder="Nghĩa tiếng Việt">
+        <input id="at" placeholder="Chủ đề (vd: Chào hỏi)">
+      </div>
+      <button class="btn" id="add">Thêm từ</button>
+      <p style="margin:16px 0 6px"><b>Hoặc thêm nhiều từ:</b> mỗi dòng một từ, ngăn cách bằng dấu |, cột 4 là chủ đề (không bắt buộc)</p>
+      <textarea id="bulk" rows="4" placeholder="你好 | nǐ hǎo | Xin chào | Chào hỏi"></textarea>
+      <button class="btn" id="addbulk">Thêm nhiều từ</button>
+      <h3 style="margin-top:20px">Thông tin liên hệ</h3>
+      <input id="cz" placeholder="Số Zalo (vd: 0986897605)">
+      <input id="cf" placeholder="Link Facebook (bắt đầu bằng https://)">
+      <input id="ce" placeholder="Email">
+      <button class="btn" id="savec">Lưu liên hệ</button>
+      <h3 style="margin-top:20px">Sao lưu &amp; khôi phục</h3>
+      <p class="note">Từ vựng và liên hệ chỉ lưu trên trình duyệt này. Tải tệp sao lưu để giữ lại hoặc chuyển sang máy khác.</p>
+      <div class="btn-row">
+        <button class="btn" id="exp" type="button">Tải tệp sao lưu (.json)</button>
+        <button class="btn" id="imp" type="button">Nhập từ tệp (.json)</button>
+        <button class="btn" id="reset" type="button">Khôi phục dữ liệu gốc</button>
+      </div>
+      <input id="impfile" type="file" accept="application/json,.json" class="hidden">
+      <p id="amsg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="hoi-dap">
+    <div class="sec-head">
+      <h2>Câu hỏi thường gặp</h2>
+      <p class="sub">Những thắc mắc phổ biến trước khi bắt đầu học tiếng Trung sơ cấp.</p>
+    </div>
+    <details>
+      <summary>Cô Linh dạy những trình độ nào?</summary>
+      <p>Cô Linh dạy tiếng Trung sơ cấp theo chuẩn HSK 3.0, gồm Pinyin, HSK 1, HSK 2 và HSK 3.</p>
+    </details>
+    <details>
+      <summary>Chưa biết gì có học được không?</summary>
+      <p>Được. Lớp sơ cấp bắt đầu từ con số 0, học Pinyin và 4 thanh điệu kỹ trước khi đi sâu vào chữ Hán và hội thoại.</p>
+    </details>
+    <details>
+      <summary>Học bằng hình thức nào, bao lâu một buổi?</summary>
+      <p>Bạn nhắn trực tiếp cho cô Linh qua Zalo hoặc Facebook để được tư vấn hình thức học, khung giờ và học phí phù hợp.</p>
+    </details>
+    <details>
+      <summary>Hoàn thành lộ trình đạt trình độ nào?</summary>
+      <p>Lộ trình sơ cấp đi từ Pinyin đến HSK 1, HSK 2 rồi HSK 3 chuẩn 3.0, giúp bạn hiểu và giao tiếp các tình huống quen thuộc hằng ngày cũng như làm quen cấu trúc đề thi từng cấp.</p>
+    </details>
+    <details>
+      <summary>Giọng đọc trên web không nghe được thì sao?</summary>
+      <p>Phần nghe dùng giọng đọc có sẵn của trình duyệt. Hãy thử Chrome hoặc Edge và chọn giọng zh-CN ở thanh trên cùng. Trên điện thoại, bạn cần cài sẵn dữ liệu giọng tiếng Trung trong phần Cài đặt.</p>
+    </details>
+  </section>
+
+  <section id="lien-he">
+    <div class="cta">
+      <h2>Đăng ký học thử cùng cô Linh</h2>
+      <p>Nhắn cô để nhận tư vấn lộ trình, lịch học và xếp buổi học thử miễn phí.</p>
+      <p style="margin-bottom:0">
+        <a class="btn" id="zl" href="#lien-he">Nhắn Zalo cô Linh ngay</a>
+      </p>
+      <div class="contact-links" id="cinfo"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Cô Linh – Tiếng Trung sơ cấp chuẩn HSK 3.0 · HSK 1, 2 &amp; 3</div>
+</footer>
+
+<script id="app-data" type="application/json">{"words": [{"h": "你好", "p": "nǐ hǎo", "v": "Xin chào", "t": "Chào hỏi"}, {"h": "谢谢", "p": "xièxie", "v": "Cảm ơn", "t": "Chào hỏi"}, {"h": "不客气", "p": "bú kèqi", "v": "Đừng khách sáo / Không có gì", "t": "Chào hỏi"}, {"h": "再见", "p": "zàijiàn", "v": "Tạm biệt", "t": "Chào hỏi"}, {"h": "对不起", "p": "duìbuqǐ", "v": "Xin lỗi", "t": "Chào hỏi"}, {"h": "没关系", "p": "méi guānxi", "v": "Không sao đâu", "t": "Chào hỏi"}, {"h": "我", "p": "wǒ", "v": "Tôi / Mình", "t": "Đại từ"}, {"h": "你", "p": "nǐ", "v": "Bạn / Cậu", "t": "Đại từ"}, {"h": "他", "p": "tā", "v": "Anh ấy / Ông ấy", "t": "Đại từ"}, {"h": "她", "p": "tā", "v": "Cô ấy / Bà ấy", "t": "Đại từ"}, {"h": "我们", "p": "wǒmen", "v": "Chúng tôi / Chúng ta", "t": "Đại từ"}, {"h": "这", "p": "zhè", "v": "Đây / Này", "t": "Đại từ"}, {"h": "那", "p": "nà", "v": "Kia / Đó", "t": "Đại từ"}, {"h": "哪", "p": "nǎ", "v": "Nào / Đâu", "t": "Đại từ"}, {"h": "谁", "p": "shéi", "v": "Ai", "t": "Đại từ"}, {"h": "什么", "p": "shénme", "v": "Cái gì / Gì", "t": "Đại từ"}, {"h": "多少", "p": "duōshao", "v": "Bao nhiêu", "t": "Đại từ"}, {"h": "几", "p": "jǐ", "v": "Mấy", "t": "Đại từ"}, {"h": "怎么", "p": "zěnme", "v": "Làm sao / Thế nào", "t": "Đại từ"}, {"h": "怎么样", "p": "zěnmeyàng", "v": "Ra sao / Thế nào", "t": "Đại từ"}, {"h": "老师", "p": "lǎoshī", "v": "Giáo viên / Thầy cô", "t": "Trường học"}, {"h": "学生", "p": "xuésheng", "v": "Học sinh / Sinh viên", "t": "Trường học"}, {"h": "学习", "p": "xuéxí", "v": "Học tập", "t": "Trường học"}, {"h": "学校", "p": "xuéxiào", "v": "Trường học", "t": "Trường học"}, {"h": "汉语", "p": "hànyǔ", "v": "Tiếng Hán / Tiếng Trung", "t": "Trường học"}, {"h": "书", "p": "shū", "v": "Sách", "t": "Trường học"}, {"h": "名字", "p": "míngzi", "v": "Tên", "t": "Cá nhân"}, {"h": "叫", "p": "jiào", "v": "Gọi là / Tên là", "t": "Cá nhân"}, {"h": "是", "p": "shì", "v": "Là / Đúng là", "t": "Động từ"}, {"h": "有", "p": "yǒu", "v": "Có", "t": "Động từ"}, {"h": "在", "p": "zài", "v": "Ở / Đang (ở)", "t": "Động từ"}, {"h": "去", "p": "qù", "v": "Đi", "t": "Di chuyển"}, {"h": "来", "p": "lái", "v": "Đến", "t": "Di chuyển"}, {"h": "回", "p": "huí", "v": "Quay về / Về", "t": "Di chuyển"}, {"h": "住", "p": "zhù", "v": "Ở / Sống tại", "t": "Di chuyển"}, {"h": "吃", "p": "chī", "v": "Ăn", "t": "Ăn uống"}, {"h": "喝", "p": "hē", "v": "Uống", "t": "Ăn uống"}, {"h": "水", "p": "shuǐ", "v": "Nước", "t": "Ăn uống"}, {"h": "茶", "p": "chá", "v": "Trà", "t": "Ăn uống"}, {"h": "米饭", "p": "mǐfàn", "v": "Cơm", "t": "Ăn uống"}, {"h": "菜", "p": "cài", "v": "Món ăn / Rau", "t": "Ăn uống"}, {"h": "苹果", "p": "píngguǒ", "v": "Táo", "t": "Ăn uống"}, {"h": "家人", "p": "jiārén", "v": "Người nhà / Gia đình", "t": "Gia đình & bạn bè"}, {"h": "家", "p": "jiā", "v": "Nhà / Gia đình", "t": "Gia đình & bạn bè"}, {"h": "爸爸", "p": "bàba", "v": "Bố / Ba", "t": "Gia đình & bạn bè"}, {"h": "妈妈", "p": "māma", "v": "Mẹ / Má", "t": "Gia đình & bạn bè"}, {"h": "儿子", "p": "érzi", "v": "Con trai", "t": "Gia đình & bạn bè"}, {"h": "女儿", "p": "nǚ'ér", "v": "Con gái", "t": "Gia đình & bạn bè"}, {"h": "朋友", "p": "péngyou", "v": "Bạn bè", "t": "Gia đình & bạn bè"}, {"h": "先生", "p": "xiānsheng", "v": "Ông / Ngài / Anh", "t": "Gia đình & bạn bè"}, {"h": "小姐", "p": "xiǎojie", "v": "Cô / Tiểu thư", "t": "Gia đình & bạn bè"}, {"h": "时间", "p": "shíjiān", "v": "Thời gian", "t": "Thời gian"}, {"h": "今天", "p": "jīntiān", "v": "Hôm nay", "t": "Thời gian"}, {"h": "明天", "p": "míngtiān", "v": "Ngày mai", "t": "Thời gian"}, {"h": "昨天", "p": "zuótiān", "v": "Hôm qua", "t": "Thời gian"}, {"h": "现在", "p": "xiànzài", "v": "Bây giờ", "t": "Thời gian"}, {"h": "点", "p": "diǎn", "v": "Giờ", "t": "Thời gian"}, {"h": "分钟", "p": "fēnzhōng", "v": "Phút", "t": "Thời gian"}, {"h": "年", "p": "nián", "v": "Năm", "t": "Thời gian"}, {"h": "月", "p": "yuè", "v": "Tháng", "t": "Thời gian"}, {"h": "号", "p": "hào", "v": "Ngày (trong tháng) / Số", "t": "Thời gian"}, {"h": "星期", "p": "xīngqī", "v": "Tuần / Thứ", "t": "Thời gian"}, {"h": "大", "p": "dà", "v": "Lớn / To", "t": "Tính từ"}, {"h": "小", "p": "xiǎo", "v": "Nhỏ / Bé", "t": "Tính từ"}, {"h": "好", "p": "hǎo", "v": "Tốt / Đẹp / Khỏe", "t": "Tính từ"}, {"h": "多", "p": "duō", "v": "Nhiều", "t": "Tính từ"}, {"h": "少", "p": "shǎo", "v": "Ít", "t": "Tính từ"}, {"h": "热", "p": "rè", "v": "Nóng", "t": "Tính từ"}, {"h": "冷", "p": "lěng", "v": "Lạnh", "t": "Tính từ"}, {"h": "漂亮", "p": "piàoliang", "v": "Đẹp / Xinh đẹp", "t": "Tính từ"}, {"h": "高兴", "p": "gāoxìng", "v": "Vui / Vui vẻ", "t": "Tính từ"}, {"h": "喜欢", "p": "xǐhuan", "v": "Thích", "t": "Động từ"}, {"h": "想", "p": "xiǎng", "v": "Muốn / Nhớ / Nghĩ", "t": "Động từ"}, {"h": "认识", "p": "rènshi", "v": "Biết / Quen biết", "t": "Động từ"}, {"h": "看见", "p": "kànjiàn", "v": "Nhìn thấy", "t": "Động từ"}, {"h": "听", "p": "tīng", "v": "Nghe", "t": "Động từ"}, {"h": "说", "p": "shuō", "v": "Nói", "t": "Động từ"}, {"h": "读", "p": "dú", "v": "Đọc", "t": "Động từ"}, {"h": "写", "p": "xiě", "v": "Viết", "t": "Động từ"}, {"h": "买", "p": "mǎi", "v": "Mua", "t": "Mua sắm"}, {"h": "钱", "p": "qián", "v": "Tiền", "t": "Mua sắm"}, {"h": "块", "p": "kuài", "v": "Tệ / Đồng (khẩu ngữ)", "t": "Mua sắm"}, {"h": "东西", "p": "dōngxi", "v": "Đồ đạc / Thứ", "t": "Mua sắm"}, {"h": "衣服", "p": "yīfu", "v": "Quần áo", "t": "Mua sắm"}, {"h": "医院", "p": "yīyuàn", "v": "Bệnh viện", "t": "Địa điểm"}, {"h": "饭店", "p": "fàndiàn", "v": "Nhà hàng / Khách sạn", "t": "Địa điểm"}, {"h": "商店", "p": "shāngdiàn", "v": "Cửa hàng", "t": "Địa điểm"}, {"h": "飞机", "p": "fēijī", "v": "Máy bay", "t": "Giao thông"}, {"h": "出租车", "p": "chūzūchē", "v": "Xe taxi", "t": "Giao thông"}, {"h": "天气", "p": "tiānqì", "v": "Thời tiết", "t": "Thời tiết"}, {"h": "猫", "p": "māo", "v": "Mèo", "t": "Động vật"}, {"h": "狗", "p": "gǒu", "v": "Chó", "t": "Động vật"}, {"h": "电脑", "p": "diànnǎo", "v": "Máy tính", "t": "Đồ vật"}, {"h": "电视", "p": "diànshì", "v": "Ti vi", "t": "Đồ vật"}, {"h": "电影", "p": "diànyǐng", "v": "Phim / Điện ảnh", "t": "Giải trí"}, {"h": "睡觉", "p": "shuìjiào", "v": "Ngủ", "t": "Sinh hoạt"}, {"h": "工作", "p": "gōngzuò", "v": "Làm việc / Công việc", "t": "Công việc"}, {"h": "医生", "p": "yīshēng", "v": "Bác sĩ", "t": "Nghề nghiệp"}], "contact": {"zalo": "0986897605", "fb": "https://www.facebook.com/linhnguyenkhanh11", "email": ""}}</script>
+
+<script>
+/* ============ Dữ liệu & tiện ích ============ */
+const STORAGE_KEY="co_linh_tieng_trung_hsk1_v1";
+const LEARN_KEY="co_linh_tieng_trung_hsk1_learned_v1";
+const defaultData=JSON.parse(document.getElementById("app-data").textContent);
+let D=JSON.parse(JSON.stringify(defaultData));
+let learned=new Set();
+try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(saved){
+    const parsed=JSON.parse(saved);
+    if(parsed&&Array.isArray(parsed.words)&&parsed.words.length){
+      D={words:parsed.words,contact:Object.assign({},defaultData.contact,parsed.contact||{})};
+    }
+  }
+  const l=localStorage.getItem(LEARN_KEY);
+  if(l){const arr=JSON.parse(l);if(Array.isArray(arr))learned=new Set(arr)}
+}catch(e){}
+
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const btn=(text,cls,fn)=>{const b=el("button",cls,text);b.type="button";if(fn)b.onclick=fn;return b};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clean=()=>JSON.stringify(D,(k,v)=>k==="_idx"?undefined:v);
+function saveLearned(){try{localStorage.setItem(LEARN_KEY,JSON.stringify([...learned]))}catch(e){}}
+
+/* ============ Giọng đọc ============ */
+const S={rate:.85,voice:null};
+const canSpeak="speechSynthesis" in window;
+function utter(t){
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang="zh-CN";u.rate=S.rate;
+  if(S.voice)u.voice=S.voice;
+  speechSynthesis.speak(u);
+}
+function speak(t){if(!canSpeak)return;try{speechSynthesis.cancel();utter(t)}catch(e){}}
+function speakSeq(list){if(!canSpeak)return;try{speechSynthesis.cancel();list.forEach(utter)}catch(e){}}
+function loadVoices(){
+  if(!canSpeak)return;
+  const sel=$("voice");
+  const vs=speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang));
+  if(!vs.length)return;
+  sel.textContent="";
+  vs.forEach((v,i)=>{const o=el("option","",v.name+" ("+v.lang+")");o.value=i;sel.appendChild(o)});
+  let idx=vs.findIndex(v=>/zh[-_]CN/i.test(v.lang));if(idx<0)idx=0;
+  sel.value=idx;S.voice=vs[idx];
+  sel.onchange=()=>{S.voice=vs[+sel.value]};
+}
+if(canSpeak){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+else{$("novoice").classList.remove("hidden");$("voice").parentElement.classList.add("hidden");$("rate").classList.add("hidden")}
+$("rate").querySelectorAll("button").forEach(b=>{
+  b.onclick=()=>{
+    S.rate=+b.dataset.r;
+    $("rate").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  };
+});
+$("hero-speak").onclick=()=>speak("你好，我们一起学汉语吧！");
+
+/* ============ Bộ chạy trắc nghiệm dùng chung ============ */
+/* câu hỏi: {label, big, speak, options[], ans, explain} */
+function runQuiz(root,qs,onRestart){
+  let i=0,score=0;
+  function draw(){
+    root.textContent="";
+    if(i>=qs.length){
+      const r=el("div","q-result");
+      r.append(el("p","","Hoàn thành bài luyện!"),el("strong","",score+" / "+qs.length));
+      const msg=score===qs.length?"Tuyệt vời, đúng hết!":score>=qs.length*0.7?"Khá tốt, ôn thêm vài từ nữa nhé.":"Nghe và luyện thêm rồi làm lại nhé.";
+      r.append(el("p","note",msg),btn("Làm bài mới","btn",onRestart));
+      root.appendChild(r);return;
+    }
+    const q=qs[i];
+    const head=el("div","q-head");
+    head.append(el("span","","Câu "+(i+1)+" / "+qs.length),el("span","","Điểm: "+score));
+    root.appendChild(head);
+    root.appendChild(el("p","q-prompt",q.label));
+    if(q.big)root.appendChild(el("div","q-big zh",q.big));
+    if(q.speak)root.appendChild(btn("🔊 Nghe phát âm","btn sm line",()=>speak(q.speak)));
+    const opts=el("div","q-opts");
+    const fb=el("p","q-fb");fb.setAttribute("role","status");
+    const next=btn(i===qs.length-1?"Xem kết quả":"Câu tiếp theo →","btn sm",()=>{i++;draw()});
+    next.classList.add("hidden");
+    q.options.forEach((o,k)=>{
+      const b=btn(o,"opt");
+      b.onclick=()=>{
+        opts.querySelectorAll("button").forEach(x=>x.disabled=true);
+        const right=k===q.ans;
+        if(right)score++;
+        b.classList.add(right?"ok":"bad");
+        if(!right)opts.children[q.ans].classList.add("ok");
+        fb.className="q-fb "+(right?"ok":"bad");
+        fb.textContent=(right?"Chính xác! ":"Chưa đúng. ")+(q.explain||"");
+        head.lastChild.textContent="Điểm: "+score;
+        next.classList.remove("hidden");
+      };
+      opts.appendChild(b);
+    });
+    root.append(opts,fb,next);
+    if(q.speak&&canSpeak)setTimeout(()=>speak(q.speak),150);
+  }
+  draw();
+}
+function distractors(pool,correct,key,n){
+  const seen=new Set([correct]);const out=[];
+  for(const x of shuffle(pool)){
+    const v=key(x);
+    if(!seen.has(v)){seen.add(v);out.push(v);if(out.length===n)break}
+  }
+  return out;
+}
+function mkQuestion(label,correct,wrong,extra){
+  const opts=shuffle([correct,...wrong]);
+  return Object.assign({label,options:opts,ans:opts.indexOf(correct)},extra);
+}
+
+/* ============ Phòng luyện Pinyin ============ */
+const INITIALS=[
+  {g:"Âm môi",tip:"Hai môi khép rồi bật ra. b, p là cặp không bật hơi / bật hơi.",items:[["b","爸","bà"],["p","怕","pà"],["m","妈","mā"],["f","发","fā"]]},
+  {g:"Âm đầu lưỡi",tip:"Đầu lưỡi chạm lợi trên. d, t là cặp không bật hơi / bật hơi.",items:[["d","大","dà"],["t","他","tā"],["n","你","nǐ"],["l","拉","lā"]]},
+  {g:"Âm cuống lưỡi",tip:"Cuống lưỡi chạm ngạc mềm. g, k là cặp không bật hơi / bật hơi.",items:[["g","哥","gē"],["k","渴","kě"],["h","喝","hē"]]},
+  {g:"Âm mặt lưỡi",tip:"Mặt lưỡi gần ngạc cứng, môi bẹt. j, q là cặp không bật hơi / bật hơi.",items:[["j","鸡","jī"],["q","七","qī"],["x","西","xī"]]},
+  {g:"Âm uốn lưỡi",tip:"Cuộn đầu lưỡi lên chạm ngạc cứng. zh, ch là cặp không bật hơi / bật hơi.",items:[["zh","知","zhī"],["ch","吃","chī"],["sh","是","shì"],["r","日","rì"]]},
+  {g:"Âm đầu lưỡi phẳng",tip:"Đầu lưỡi phẳng chạm sau răng cửa. z, c là cặp không bật hơi / bật hơi.",items:[["z","资","zī"],["c","次","cì"],["s","四","sì"]]}
+];
+const FINALS=[
+  {g:"Vận mẫu đơn",tip:"o đọc gần \"ô/uô\", e đọc gần \"ưa/ơ\", ü tròn môi như đọc \"i\" với môi chu.",items:[["a","啊","ā"],["o","喔","ō"],["e","鹅","é"],["i","衣","yī"],["u","乌","wū"],["ü","鱼","yú"],["er","二","èr"]]},
+  {g:"Vận mẫu kép",tip:"Trượt mượt từ âm đầu sang âm cuối, đừng đọc rời từng âm.",items:[["ai","爱","ài"],["ei","给","gěi"],["ao","好","hǎo"],["ou","狗","gǒu"],["ia","家","jiā"],["ie","谢","xiè"],["ua","花","huā"],["uo","我","wǒ"],["üe","月","yuè"],["iao","小","xiǎo"],["iou","六","liù"],["uai","快","kuài"],["uei","对","duì"]]},
+  {g:"Vận mẫu mũi trước (-n)",tip:"Kết thúc bằng đầu lưỡi chạm lợi trên, như âm \"n\".",items:[["an","安","ān"],["en","人","rén"],["in","您","nín"],["ün","云","yún"],["ian","天","tiān"],["uan","万","wàn"],["üan","远","yuǎn"],["uen","春","chūn"]]},
+  {g:"Vận mẫu mũi sau (-ng)",tip:"Kết thúc bằng cuống lưỡi, miệng mở, như âm \"ng\" trong \"vâng\".",items:[["ang","上","shàng"],["eng","冷","lěng"],["ing","星","xīng"],["ong","中","zhōng"],["iang","想","xiǎng"],["uang","床","chuáng"],["ueng","翁","wēng"],["iong","穷","qióng"]]}
+];
+const TONES=[
+  {n:"Thanh 1",d:"55 · ngang cao",pts:[5,5]},
+  {n:"Thanh 2",d:"35 · lên",pts:[3,5]},
+  {n:"Thanh 3",d:"214 · gãy",pts:[2,1,4]},
+  {n:"Thanh 4",d:"51 · xuống",pts:[5,1]}
+];
+const TONE_SETS=[
+  {s:"ma",c:["妈","麻","马","骂"],p:["mā","má","mǎ","mà"]},
+  {s:"ba",c:["八","拔","把","爸"],p:["bā","bá","bǎ","bà"]},
+  {s:"yi",c:["衣","姨","椅","意"],p:["yī","yí","yǐ","yì"]},
+  {s:"shu",c:["书","熟","鼠","树"],p:["shū","shú","shǔ","shù"]}
+];
+const ALL_SYL=[...INITIALS,...FINALS].flatMap(g=>g.items.map(x=>({u:x[0],h:x[1],p:x[2]})));
+let pyTab="init",toneSet=0,quizKind="pinyin";
+
+function tiles(groups){
+  const box=el("div");
+  groups.forEach(g=>{
+    box.appendChild(el("div","group-title",g.g));
+    box.appendChild(el("p","note",g.tip));
+    const t=el("div","tiles");
+    g.items.forEach(x=>{
+      const b=el("button","tile");b.type="button";
+      b.setAttribute("aria-label","Nghe "+x[0]+", ví dụ "+x[2]);
+      b.append(el("strong","",x[0]),el("span","zh",x[1]),el("small","",x[2]));
+      b.onclick=()=>speak(x[1]);
+      t.appendChild(b);
+    });
+    box.appendChild(t);
+  });
+  return box;
+}
+function toneChart(){
+  const NS="http://www.w3.org/2000/svg";
+  const W=560,H=270,left=44,colW=(W-left-10)/4,yOf=l=>230-(l-1)*47;
+  const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.setAttribute("class","tone-chart");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label","Biểu đồ cao độ 5 bậc của 4 thanh điệu tiếng Trung");
+  const add=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;svg.appendChild(e);return e};
+  for(let l=1;l<=5;l++){
+    add("line",{x1:left,x2:W-6,y1:yOf(l),y2:yOf(l),class:"grid-l"});
+    add("text",{x:left-10,y:yOf(l)+4,class:"lv","text-anchor":"end"},String(l));
+  }
+  TONES.forEach((t,i)=>{
+    const x0=left+i*colW+14,x1=x0+colW-36;
+    const n=t.pts.length;
+    const pts=t.pts.map((l,k)=>[x0+(x1-x0)*k/(n-1),yOf(l)]);
+    add("polyline",{points:pts.map(p=>p.join(",")).join(" "),class:"curve"});
+    const last=pts[pts.length-1];
+    add("circle",{cx:last[0],cy:last[1],r:6,class:"dot"});
+    add("text",{x:(x0+x1)/2,y:258,class:"lab"},t.n+" ("+t.pts.join("")+")");
+  });
+  return svg;
+}
+function renderPinyin(){
+  const tabs=[["init","21 Thanh mẫu"],["fin","36 Vận mẫu"],["tone","4 Thanh điệu"],["quiz","Trắc nghiệm nghe"]];
+  const tb=$("pytabs");tb.textContent="";
+  tabs.forEach(([k,t])=>{
+    const b=btn(t,"",()=>{pyTab=k;renderPinyin()});
+    b.setAttribute("aria-pressed",String(k===pyTab));tb.appendChild(b);
+  });
+  const body=$("pybody");body.textContent="";
+  if(pyTab==="init"){
+    body.appendChild(el("p","note","Bấm vào từng thanh mẫu để nghe một chữ mẫu có âm đầu đó."));
+    body.appendChild(tiles(INITIALS));
+  }else if(pyTab==="fin"){
+    body.appendChild(el("p","note","Bấm vào từng vận mẫu để nghe một chữ mẫu chứa vận mẫu đó. Cô Linh sẽ hướng dẫn khẩu hình chi tiết trong buổi học."));
+    body.appendChild(tiles(FINALS));
+  }else if(pyTab==="tone"){
+    body.appendChild(el("p","note","Biểu đồ cao độ 5 bậc: 1 là thấp nhất, 5 là cao nhất. Bấm bộ âm tiết bên dưới để nghe từng thanh hoặc nghe liền cả 4 thanh."));
+    body.appendChild(toneChart());
+    const sets=el("div","tone-sets");
+    TONE_SETS.forEach(s=>{
+      const c=el("div","tone-set");
+      c.appendChild(el("h4","",s.s+": mā má mǎ mà".replace("mā má mǎ mà",s.p.join(" "))));
+      const row=el("div","tone-row");
+      s.c.forEach((h,k)=>{
+        const b=el("button","");b.type="button";
+        b.setAttribute("aria-label","Nghe "+s.p[k]);
+        b.append(el("span","zh",h),el("small","",s.p[k]));
+        b.onclick=()=>speak(h);
+        row.appendChild(b);
+      });
+      c.appendChild(row);
+      c.appendChild(btn("🔊 Nghe liền 4 thanh","btn sm line",()=>speakSeq(s.c)));
+      c.lastChild.style.marginTop="10px";
+      sets.appendChild(c);
+    });
+    body.appendChild(sets);
+  }else{
+    const kinds=[["pinyin","Nghe chọn Pinyin"],["tone","Nghe nhận diện thanh điệu"]];
+    const kb=el("div","chips");kb.style.marginBottom="14px";
+    kinds.forEach(([k,t])=>{
+      const b=btn(t,"",()=>{quizKind=k;renderPinyin()});
+      b.setAttribute("aria-pressed",String(k===quizKind));kb.appendChild(b);
+    });
+    body.appendChild(kb);
+    const root=el("div");body.appendChild(root);
+    const start=()=>{
+      let qs;
+      if(quizKind==="pinyin"){
+        qs=shuffle(ALL_SYL).slice(0,8).map(x=>mkQuestion(
+          "Bấm nghe và chọn phiên âm Pinyin chính xác:",x.p,
+          distractors(ALL_SYL,x.p,y=>y.p,3).concat(),
+          {speak:x.h,explain:x.h+" đọc là "+x.p+"."}));
+      }else{
+        const names=["Thanh 1 (ngang, 55)","Thanh 2 (lên, 35)","Thanh 3 (gãy, 214)","Thanh 4 (xuống, 51)"];
+        qs=[];
+        for(let n=0;n<8;n++){
+          const s=TONE_SETS[Math.floor(Math.random()*TONE_SETS.length)];
+          const t=Math.floor(Math.random()*4);
+          qs.push({label:"Nghe âm tiết \""+s.s+"\" và chọn thanh điệu:",speak:s.c[t],
+            options:names,ans:t,explain:s.c[t]+" đọc là "+s.p[t]+", "+names[t].toLowerCase()+"."});
+        }
+      }
+      runQuiz(root,qs,start);
+    };
+    start();
+  }
+}
+function renderTry(){
+  const box=$("try");box.textContent="";
+  [["你好","Nǐ hǎo","Xin chào"],["谢谢","Xièxie","Cảm ơn"],["没关系","Méi guānxi","Không sao đâu"],["加油","Jiāyóu","Cố lên!"]].forEach(x=>{
+    const b=el("button","try");b.type="button";
+    b.setAttribute("aria-label","Nghe "+x[1]);
+    b.append(el("span","zh",x[0]),el("span","p",x[1]),el("span","v",x[2]),el("span","ic","▶ Nghe"));
+    b.onclick=()=>speak(x[0]);
+    box.appendChild(b);
+  });
+}
+
+/* ============ Từ vựng HSK 1 ============ */
+let topic="Tất cả",queryText="",canEdit=false;
+let vmode="list",qmode="hv",onlyNew=false,fcIdx=0;
+
+function filteredWords(){
+  const q=queryText.trim().toLowerCase();
+  const out=[];
+  D.words.forEach((w,i)=>{
+    w._idx=i;
+    const okTopic=topic==="Tất cả"||w.t===topic;
+    const okQ=!q||[w.h,w.p,w.v,w.t].some(s=>String(s||"").toLowerCase().includes(q));
+    const okNew=!onlyNew||!learned.has(w.h);
+    if(okTopic&&okQ&&okNew)out.push(w);
+  });
+  return out;
+}
+function renderProgress(){
+  const total=D.words.length;
+  const n=D.words.filter(w=>learned.has(w.h)).length;
+  $("vprog").textContent="Đã thuộc: "+n+" / "+total+" từ";
+  $("vbar").style.width=(total?Math.round(n/total*100):0)+"%";
+  $("stat-words").textContent=total;
+}
+function renderList(list,box){
+  const wrap=el("div","words");
+  if(!list.length){
+    wrap.appendChild(el("div","empty-msg",onlyNew?"Bạn đã thuộc hết các từ trong mục này. Bỏ chọn \"Chỉ hiện từ chưa thuộc\" để xem lại.":"Không tìm thấy từ vựng phù hợp. Thử chọn chủ đề khác hoặc xóa từ khóa tìm kiếm nhé."));
+  }
+  list.forEach(w=>{
+    const i=w._idx;
+    const c=el("div","w"+(learned.has(w.h)?" done":""));
+    if(w.t)c.appendChild(el("span","tag",w.t));
+    c.append(el("div","h zh",w.h),el("div","p",w.p),el("div","v",w.v));
+    if(canSpeak)c.appendChild(btn("Nghe","",()=>speak(w.h)));
+    c.appendChild(btn(learned.has(w.h)?"✓ Đã thuộc":"Đánh dấu thuộc","k",()=>{
+      learned.has(w.h)?learned.delete(w.h):learned.add(w.h);
+      saveLearned();renderVocab();
+    }));
+    if(canEdit){
+      const x=btn("Xóa","x");
+      x.onclick=()=>{if(x.dataset.s){D.words.splice(i,1);save()}else{x.dataset.s=1;x.textContent="Bấm lần nữa"}};
+      c.appendChild(x);
+    }
+    wrap.appendChild(c);
+  });
+  box.appendChild(wrap);
+}
+function renderFlash(list,box){
+  if(!list.length){box.appendChild(el("div","empty-msg",onlyNew?"Bạn đã thuộc hết các từ trong mục này.":"Không có từ nào để ôn. Thử đổi chủ đề hoặc xóa từ khóa tìm kiếm."));return}
+  if(fcIdx>=list.length)fcIdx=0;
+  if(fcIdx<0)fcIdx=list.length-1;
+  const w=list[fcIdx];
+  box.appendChild(el("div","fc-info","Thẻ "+(fcIdx+1)+" / "+list.length+" · Bấm vào thẻ để lật"));
+  const wrap=el("div","fc-wrap");
+  const card=el("div","fc");
+  card.tabIndex=0;card.setAttribute("role","button");
+  card.setAttribute("aria-label","Thẻ từ "+w.h+". Bấm để lật.");
+  const front=el("div","front");
+  front.append(el("div","zh",w.h),el("small","","Nhớ nghĩa và cách đọc rồi lật thẻ"));
+  const back=el("div","back");
+  back.append(el("div","p",w.p),el("div","v",w.v),el("small","",w.t||""));
+  card.append(front,back);
+  const flip=()=>card.classList.toggle("flip");
+  card.onclick=flip;
+  card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+  wrap.appendChild(card);box.appendChild(wrap);
+  const ctl=el("div","fc-ctl");
+  ctl.appendChild(btn("← Trước","btn sm line",()=>{fcIdx--;renderVocab()}));
+  if(canSpeak)ctl.appendChild(btn("🔊 Nghe","btn sm line",()=>speak(w.h)));
+  ctl.appendChild(btn(learned.has(w.h)?"✓ Đã thuộc":"Đánh dấu thuộc","btn sm",()=>{
+    learned.has(w.h)?learned.delete(w.h):learned.add(w.h);
+    saveLearned();
+    if(onlyNew)fcIdx=Math.max(0,fcIdx);else fcIdx++;
+    renderVocab();
+  }));
+  ctl.appendChild(btn("Sau →","btn sm line",()=>{fcIdx++;renderVocab()}));
+  box.appendChild(ctl);
+}
+function renderVocabQuiz(list,box){
+  const pool=list.length>=4?list:D.words;
+  if(pool.length<4){box.appendChild(el("div","empty-msg","Cần ít nhất 4 từ để làm trắc nghiệm."));return}
+  if(list.length<4)box.appendChild(el("p","note","Mục đang chọn có ít hơn 4 từ nên bài trắc nghiệm lấy từ toàn bộ kho từ vựng."));
+  const kinds=[["hv","Hán → Việt"],["vh","Việt → Hán"],["listen","Nghe → Chọn từ"]];
+  const kb=el("div","chips");kb.style.marginBottom="14px";
+  kinds.forEach(([k,t])=>{
+    const b=btn(t,"",()=>{qmode=k;renderVocab()});
+    b.setAttribute("aria-pressed",String(k===qmode));kb.appendChild(b);
+  });
+  const root=el("div","panel");root.style.marginTop="0";
+  box.append(kb,root);
+  const start=()=>{
+    const picks=shuffle(pool).slice(0,Math.min(10,pool.length));
+    const qs=picks.map(w=>{
+      if(qmode==="hv")return mkQuestion("Chữ này nghĩa là gì?",w.v,distractors(D.words,w.v,x=>x.v,3),{big:w.h,speak:null,explain:w.h+" ("+w.p+") nghĩa là "+w.v+"."});
+      if(qmode==="vh")return mkQuestion("Chọn chữ Hán đúng cho nghĩa: "+w.v,w.h,distractors(D.words,w.h,x=>x.h,3),{explain:w.v+" là "+w.h+" ("+w.p+")."});
+      return mkQuestion("Nghe và chọn đúng từ bạn vừa nghe:",w.h,distractors(D.words,w.h,x=>x.h,3),{speak:w.h,explain:w.h+" đọc là "+w.p+", nghĩa là "+w.v+"."});
+    });
+    runQuiz(root,qs,start);
+  };
+  start();
+}
+function renderVocab(){
+  const topics=["Tất cả",...new Set(D.words.map(w=>w.t).filter(Boolean))];
+  if(!topics.includes(topic))topic="Tất cả";
+  const ch=$("chips");ch.textContent="";
+  topics.forEach(t=>{
+    const b=btn(t,"",()=>{topic=t;fcIdx=0;renderVocab()});
+    b.setAttribute("aria-pressed",String(t===topic));ch.appendChild(b);
+  });
+  const vm=$("vmodes");vm.textContent="";
+  [["list","Danh sách"],["flash","Flashcard 3D"],["quiz","Trắc nghiệm"]].forEach(([k,t])=>{
+    const b=btn(t,"",()=>{vmode=k;renderVocab()});
+    b.setAttribute("aria-pressed",String(k===vmode));vm.appendChild(b);
+  });
+  renderProgress();
+  const list=filteredWords();
+  const box=$("vbody");box.textContent="";
+  if(vmode==="list")renderList(list,box);
+  else if(vmode==="flash")renderFlash(list,box);
+  else renderVocabQuiz(list,box);
+  renderContact();
+}
+
+/* ============ Liên hệ ============ */
+function renderContact(){
+  const k=D.contact||{},z=String(k.zalo||"").replace(/\D/g,"");
+  $("zl").href=z?"https://zalo.me/"+z:"#lien-he";
+  document.querySelectorAll("[data-contact]").forEach(a=>a.href="#lien-he");
+  const box=$("cinfo");box.textContent="";
+  if(z){
+    const a=el("a","contact-pill","Zalo: "+k.zalo);
+    a.href="https://zalo.me/"+z;a.target="_blank";a.rel="noopener";box.appendChild(a);
+  }
+  if(String(k.fb||"").startsWith("https://")){
+    const a=el("a","contact-pill","Facebook cô Linh");
+    a.href=k.fb;a.target="_blank";a.rel="noopener";box.appendChild(a);
+  }
+  if(k.email){
+    const a=el("a","contact-pill","Email: "+k.email);
+    a.href="mailto:"+k.email;box.appendChild(a);
+  }
+  if(!box.childNodes.length)box.textContent="Cô Linh đang cập nhật thông tin liên hệ.";
+}
+
+/* ============ Quản lý (chỉ khi mở #admin) ============ */
+function save(){
+  try{
+    localStorage.setItem(STORAGE_KEY,clean());
+    $("amsg").textContent="Đã lưu thay đổi trên trình duyệt này.";
+  }catch(e){
+    $("amsg").textContent="Chưa lưu được, bạn thử lại nhé.";
+  }
+  renderVocab();
+}
+$("search").addEventListener("input",e=>{queryText=e.target.value||"";fcIdx=0;renderVocab()});
+$("onlynew").onchange=e=>{onlyNew=e.target.checked;fcIdx=0;renderVocab()};
+$("add").onclick=()=>{
+  const w={h:$("ah").value.trim(),p:$("ap").value.trim(),v:$("av").value.trim(),t:$("at").value.trim()};
+  if(!w.h||!w.v){$("amsg").textContent="Cần nhập ít nhất chữ Hán và nghĩa.";return}
+  D.words.push(w);
+  $("ah").value="";$("ap").value="";$("av").value="";$("at").value="";
+  save();
+};
+$("addbulk").onclick=()=>{
+  let n=0;
+  $("bulk").value.split("\n").forEach(l=>{
+    const a=l.split("|").map(x=>x.trim());
+    if(a[0]&&a[2]){D.words.push({h:a[0],p:a[1]||"",v:a[2],t:a[3]||""});n++}
+  });
+  if(!n){$("amsg").textContent="Chưa có dòng hợp lệ (cần: Hán | Pinyin | Nghĩa).";return}
+  $("bulk").value="";
+  save();
+};
+$("savec").onclick=()=>{
+  D.contact={zalo:$("cz").value.trim(),fb:$("cf").value.trim(),email:$("ce").value.trim()};
+  save();
+};
+$("exp").onclick=()=>{
+  const data=JSON.stringify({words:D.words.map(w=>({h:w.h,p:w.p,v:w.v,t:w.t})),contact:D.contact,learned:[...learned]},null,2);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+  a.download="tu-vung-co-linh.json";
+  document.body.appendChild(a);a.click();a.remove();
+  $("amsg").textContent="Đã tạo tệp sao lưu.";
+};
+$("imp").onclick=()=>$("impfile").click();
+$("impfile").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const p=JSON.parse(r.result);
+      if(!p||!Array.isArray(p.words)||!p.words.length)throw 0;
+      D={words:p.words.filter(w=>w&&w.h&&w.v).map(w=>({h:String(w.h),p:String(w.p||""),v:String(w.v),t:String(w.t||"")})),
+         contact:Object.assign({},defaultData.contact,p.contact||{})};
+      if(Array.isArray(p.learned)){learned=new Set(p.learned);saveLearned()}
+      save();
+    }catch(err){$("amsg").textContent="Tệp không hợp lệ. Hãy chọn tệp .json đã sao lưu từ trang này."}
+  };
+  r.readAsText(f);e.target.value="";
+};
+$("reset").onclick=()=>{
+  const b=$("reset");
+  if(!b.dataset.s){b.dataset.s=1;b.textContent="Bấm lần nữa để xác nhận";return}
+  delete b.dataset.s;b.textContent="Khôi phục dữ liệu gốc";
+  D=JSON.parse(JSON.stringify(defaultData));
+  save();
+};
+if(location.hash==="#admin"){
+  canEdit=true;
+  $("admin").classList.remove("hidden");
+  const k=D.contact||{};
+  $("cz").value=k.zalo||"";
+  $("cf").value=k.fb||"";
+  $("ce").value=k.email||"";
+}
+
+renderTry();
+renderPinyin();
+renderVocab();
+</script>
+</body>
+</html>
